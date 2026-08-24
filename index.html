@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Peluang Investasi Sulawesi Selatan</title>
+  <style>
+    /* Loading screen styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: Arial, sans-serif;
+      background: #f8fafc;
+    }
+    
+    #app {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .initial-loading {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    .loading-logo {
+      color: #1d4ed8;
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 30px;
+    }
+    
+    .loading-spinner {
+      width: 60px;
+      height: 60px;
+      border: 5px solid #e5e7eb;
+      border-top: 5px solid #1d4ed8;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin-bottom: 20px;
+    }
+    
+    .loading-text {
+      color: #6b7280;
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+    }
+    
+    .loading-subtext {
+      color: #9ca3af;
+      font-size: 0.9rem;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .loading-progress {
+      width: 200px;
+      height: 4px;
+      background: #e5e7eb;
+      border-radius: 2px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+    
+    .loading-progress-bar {
+      height: 100%;
+      background: #1d4ed8;
+      width: 0%;
+      animation: progress 2s ease-in-out infinite;
+    }
+    
+    @keyframes progress {
+      0% { width: 0%; }
+      50% { width: 70%; }
+      100% { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <!-- Initial loading screen -->
+    <div class="initial-loading" id="initial-loading">
+      <div class="loading-logo">
+        Peta Investasi Sulawesi Selatan
+      </div>
+      <div class="loading-spinner"></div>
+      <div class="loading-text">Memuat aplikasi...</div>
+      <div class="loading-subtext">DPM/TSP Provinsi Sulawesi Selatan</div>
+      <div class="loading-progress">
+        <div class="loading-progress-bar"></div>
+      </div>
+    </div>
+  </div>
+  
+  <script type="module" src="/src/main.js"></script>
+  
+  <script>
+    // Hide loading screen after app loads
+    window.addEventListener('load', function() {
+      setTimeout(function() {
+        const loading = document.getElementById('initial-loading');
+        if (loading) {
+          loading.style.opacity = '0';
+          loading.style.transition = 'opacity 0.3s';
+          setTimeout(() => {
+            loading.style.display = 'none';
+          }, 300);
+        }
+      }, 500);
+    });
+    
+    // Timeout fallback
+    setTimeout(function() {
+      const loading = document.getElementById('initial-loading');
+      if (loading && loading.style.display !== 'none') {
+        loading.innerHTML = `
+          <div style="color: #dc2626; max-width: 400px;">
+            <h3>⚠️ Loading Terlalu Lama</h3>
+            <p>Silakan:</p>
+            <ol style="text-align: left; margin: 15px 0; padding-left: 20px;">
+              <li>Cek koneksi internet</li>
+              <li>Refresh halaman (Ctrl+R)</li>
+              <li>Buka Console (F12) untuk melihat error</li>
+            </ol>
+            <button onclick="location.reload()" style="margin-top: 15px; padding: 10px 20px; background: #dc2626; color: white; border: none; border-radius: 5px;">
+              🔄 Refresh Halaman
+            </button>
+          </div>
+        `;
+      }
+    }, 10000); // 10 detik timeout
+  </script>
+</body>
+</html>
